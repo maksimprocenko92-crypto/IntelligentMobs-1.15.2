@@ -1,0 +1,42 @@
+
+name: Build Intelligent Mobs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: gradle
+
+      - name: Extract project
+        run: |
+          mkdir extracted
+          unzip -q IntelligentMobs-1.15.2-build-ready.zip -d extracted
+
+      - name: Build mod
+        run: |
+          cd extracted/IntelligentMobs-1.15.2
+          chmod +x ./gradlew
+          ./gradlew --no-daemon clean build
+
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: IntelligentMobs-1.15.2
+          path: extracted/IntelligentMobs-1.15.2/build/libs/*.jar
+          if-no-files-found: error
