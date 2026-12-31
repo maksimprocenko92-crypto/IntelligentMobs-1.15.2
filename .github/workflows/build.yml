@@ -28,7 +28,8 @@ jobs:
           mkdir extracted
           unzip -q IntelligentMobs-1.15.2-build-ready.zip -d extracted
             sed -i 's/archiveBaseName/baseName/g' extracted/IntelligentMobs-1.15.2/build.gradle
-      - name: Build mod
+                sed -i 's/net.minecraft.util.math.vector.Vector3d/net.minecraft.util.math.Vec3d/g; s/Vector3d/Vec3d/g' extracted/IntelligentMobs-1.15.2/src/main/java/ru/intelligentmobs/ai/MobPerceptionHandler.java
+          
         run: |
           cd extracted/IntelligentMobs-1.15.2
           chmod +x ./gradlew
