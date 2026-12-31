@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir extracted
           unzip -q IntelligentMobs-1.15.2-build-ready.zip -d extracted
-
+            sed -i 's/archiveBaseName/baseName/g' extracted/IntelligentMobs-1.15.2/build.gradle
       - name: Build mod
         run: |
           cd extracted/IntelligentMobs-1.15.2
