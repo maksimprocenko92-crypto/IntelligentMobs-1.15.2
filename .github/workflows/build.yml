@@ -46,19 +46,15 @@ jobs:
 
           sed -i 's/net.minecraft.util.math.vector.Vector3d/net.minecraft.util.math.Vec3d/g; s/Vector3d/Vec3d/g' extracted/IntelligentMobs-1.15.2/src/main/java/ru/intelligentmobs/ai/MobPerceptionHandler.java
 
-      
       - name: Build mod
-        run: |
-          cd extracted/IntelligentMobs-1.15.2
-          chmod +x ./gradlew
-          for attempt in 1 2 3 4 5; do
-            echo "Build attempt $attempt of 5"
-            ./gradlew --no-daemon --refresh-dependencies clean build && exit 0
-            echo "Build failed. Waiting 30 seconds before retry..."
-            sleep 30
-          done
-          exit 1
 
+        run: |
+
+          cd extracted/IntelligentMobs-1.15.2
+
+          chmod +x ./gradlew
+
+          ./gradlew --no-daemon clean build
 
       - name: Upload mod JAR
 
